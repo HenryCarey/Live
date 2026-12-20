@@ -1,26 +1,41 @@
-name: Update M3U8
+name: 更新山东广播电视台直播源
 
 on:
-#  schedule:
-#    - cron: "0 */6 * * *"   # 每 6 小时运行一次
-  workflow_dispatch:
+  schedule:
+    # 官方播放器每 72 分钟 (72e5 ms) 重新签名一次，这里每 30 分钟刷新更保险
+    # GitHub Actions 的 cron 使用 UTC 时间，北京时间 = UTC+8
+    - cron: '*/30 * * * *'
+  workflow_dispatch: # 允许在 Actions 页面手动触发
+
+permissions:
+  contents: write # 允许自动提交
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write   # ✅ 确保有写权限
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: '3.x'
-      - run: pip install requests
-      - run: python fetch_m3u8.py
-      - run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add m3u/channel1.m3u8 m3u/channel2.m3u8
-          git commit --allow-empty -m "Update m3u8 files"
-          git pull --rebase
-          git push
+          node-version: '20'
+
+      - name: 生成 live.m3u
+        id: gen
+        run: node scripts/generate.js
+        env:
+          NEWS_MODE: direct # direct=直连流(推荐) / master=保留master地址
+
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add m3u/live.m3u
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: 更新直播源 $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
