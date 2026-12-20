@@ -36,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "无变化，跳过提交"
           else
-            git commit -m "chore: 更新直播源 $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git commit -m "chore: 更新直播源 ${{ env.BEIJING_TIME }} 北京时间"
             git push
           fi
