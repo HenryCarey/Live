@@ -1,31 +1,31 @@
-﻿#EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026-12-20T12:44:35.869Z
+#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026-12-20T12:47:19.167Z
 #
-#EXTINF:-1 tvg-id="sdtv" tvg-name="山东卫视" group-title="山东广播电视台",山东卫视
-https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=3a1ed1f2bb945cc4a075650a427fd9ad&t=1797770413
-#EXTINF:-1 tvg-id="ggpd" tvg-name="新闻频道" group-title="山东广播电视台",新闻频道
-https://tg1z4gaa1hcjigazdkctqgc514h5wqj1sn5mcpf5gkc3ogezg1hmjpt4o.100ycdn.com/streamlive302.iqilu.com/21/ae3cd441fafb45f29168af2a3bf8e116/playlist.m3u8?n=50de71ab8375c2cbbfbdd8f4c492c674&m=1797770413&wsSession=109be096623ee6c802e317ce-179777041338091&wsIPSercert=d62e27cdc245de4fd9e848ac0d15793b&wsBindIP=2&wsserid=1168293387975456815
-#EXTINF:-1 tvg-id="qlpd" tvg-name="齐鲁频道" group-title="山东广播电视台",齐鲁频道
-https://tstreamlive302.iqilu.com/291/5de861e29cdd4f9589327c8dd783172a/playlist.m3u8?k=784da81b55e5b0baef767e982ddfee88&t=1797770413
-#EXTINF:-1 tvg-id="typd" tvg-name="体育频道" group-title="山东广播电视台",体育频道
-https://tstreamlive302.iqilu.com/291/d9c0aba79a944b41a7f4f1ac422d9808/playlist.m3u8?k=4af6f96dd44187efad369bfe7b6e9dc4&t=1797770414
-#EXTINF:-1 tvg-id="shpd" tvg-name="生活频道" group-title="山东广播电视台",生活频道
-https://tstreamlive302.iqilu.com/291/6e9efb8f95a543db8246f1cf06ba960b/playlist.m3u8?k=5170ad4fc20c5fe1f323098082340fd5&t=1797770414
-#EXTINF:-1 tvg-id="zypd" tvg-name="综艺频道" group-title="山东广播电视台",综艺频道
-https://tstreamlive302.iqilu.com/291/dad8e4743fcf48ed925d01e64868cc7c/playlist.m3u8?k=75d5c54b61109087254e4bfa0dedca50&t=1797770414
-#EXTINF:-1 tvg-id="yspd" tvg-name="文旅频道" group-title="山东广播电视台",文旅频道
-https://tstreamlive302.iqilu.com/291/71637943d1f841c78edd6abfa120bee2/playlist.m3u8?k=e9fcb8506bfa6bca8af96d6496f61a84&t=1797770414
-#EXTINF:-1 tvg-id="nkpd" tvg-name="农科频道" group-title="山东广播电视台",农科频道
-https://tstreamlive302.iqilu.com/291/9664dd18b42b4b129a71fbfb68a80e3b/playlist.m3u8?k=a737eaeab30d9a8694c797f726fa293b&t=1797770414
-#EXTINF:-1 tvg-id="sepd" tvg-name="少儿频道" group-title="山东广播电视台",少儿频道
-https://tstreamlive302.iqilu.com/21/990de3c3748848848daf5a96743f9c57/playlist.m3u8?k=7e829479ea88b35b9ecfc7909e2bbdb7&t=1797770414
+#EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" group-title="邹城电视台",邹城综合频道
+https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797774438&k=95181e0b50ac880adb7108996e32e7f9
+#EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" group-title="邹城电视台",邹城文化生活频道
+https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797774438&k=ca0620c2ca9eba2c11fcf1d81b244a66
 #EXTINF:-1 tvg-id="jn_6" tvg-name="济宁综合" group-title="济宁广播电视台",济宁综合
 https://srs.jnnews.tv/video/JTV-1/index.m3u8
 #EXTINF:-1 tvg-id="jn_5" tvg-name="济宁生活" group-title="济宁广播电视台",济宁生活
 https://srs.jnnews.tv/video/JTV-2/index.m3u8
 #EXTINF:-1 tvg-id="jn_7" tvg-name="济宁文旅" group-title="济宁广播电视台",济宁文旅
 https://srs.jnnews.tv/video/JTV-3/index.m3u8
-#EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" group-title="邹城电视台",邹城综合频道
-https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797774273&k=f74b7c81b349f639b62e0d4ce922476b
-#EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" group-title="邹城电视台",邹城文化生活频道
-https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797774273&k=6fa535d75d962cef83363473185055e0
+#EXTINF:-1 tvg-id="sdtv" tvg-name="山东卫视" group-title="山东广播电视台",山东卫视
+https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=4feef24618db7ebf4252ee245db0d8b6&t=1797770836
+#EXTINF:-1 tvg-id="ggpd" tvg-name="新闻频道" group-title="山东广播电视台",新闻频道
+https://tg1z4ge51hct1gezdncbqgwa14h5wqj1sn5mcpf5gkc3ogezg1hmjpt4o.100ycdn.com/streamlive302.iqilu.com/21/ae3cd441fafb45f29168af2a3bf8e116/playlist.m3u8?n=449de9c978896f38fe7bfec801e6c0f7&m=1797770837&wsSession=395c80da9d2d13a0a701be55-179777083725384&wsIPSercert=d62e27cdc245de4fd9e848ac0d15793b&wsBindIP=2&wsserid=1168294192891642870
+#EXTINF:-1 tvg-id="qlpd" tvg-name="齐鲁频道" group-title="山东广播电视台",齐鲁频道
+https://tstreamlive302.iqilu.com/291/5de861e29cdd4f9589327c8dd783172a/playlist.m3u8?k=05f1776b7af5493791e36ddc8fd640cd&t=1797770837
+#EXTINF:-1 tvg-id="typd" tvg-name="体育频道" group-title="山东广播电视台",体育频道
+https://tstreamlive302.iqilu.com/291/d9c0aba79a944b41a7f4f1ac422d9808/playlist.m3u8?k=e855fced9bf5b3ed29e2989db7813183&t=1797770837
+#EXTINF:-1 tvg-id="shpd" tvg-name="生活频道" group-title="山东广播电视台",生活频道
+https://tstreamlive302.iqilu.com/291/6e9efb8f95a543db8246f1cf06ba960b/playlist.m3u8?k=ca9a4e5265ca0ab7465d6142285469c9&t=1797770837
+#EXTINF:-1 tvg-id="zypd" tvg-name="综艺频道" group-title="山东广播电视台",综艺频道
+https://tstreamlive302.iqilu.com/291/dad8e4743fcf48ed925d01e64868cc7c/playlist.m3u8?k=58e028be9a47c4d3811510843884fb46&t=1797770837
+#EXTINF:-1 tvg-id="yspd" tvg-name="文旅频道" group-title="山东广播电视台",文旅频道
+https://tstreamlive302.iqilu.com/291/71637943d1f841c78edd6abfa120bee2/playlist.m3u8?k=8be20e5fa5d87add9044fec9d8fb65de&t=1797770838
+#EXTINF:-1 tvg-id="nkpd" tvg-name="农科频道" group-title="山东广播电视台",农科频道
+https://tstreamlive302.iqilu.com/291/9664dd18b42b4b129a71fbfb68a80e3b/playlist.m3u8?k=93e5817f6bfd8ba3839472878fba0832&t=1797770838
+#EXTINF:-1 tvg-id="sepd" tvg-name="少儿频道" group-title="山东广播电视台",少儿频道
+https://tstreamlive302.iqilu.com/21/990de3c3748848848daf5a96743f9c57/playlist.m3u8?k=ac7d67adb50246469b53554a587dac39&t=1797770838
