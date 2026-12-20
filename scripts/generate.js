@@ -17,7 +17,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const IV = Buffer.from('0000000000000000', 'utf8');
 const OUT = path.resolve(__dirname, '..', 'm3u', 'live.m3u');
 const TOTAL = 14;
-const LOGO_BASE = 'https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
+const LOGO_BASE = 'https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
 
 // 仓库 Logo 目录里山东频道的命名带"山东"前缀，与 m3u 显示名不同，按真实文件名映射
 const SD_LOGO_MAP = {
