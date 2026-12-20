@@ -1,10 +1,10 @@
-#EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026-12-20T12:47:19.167Z
+﻿#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026-12-20T12:49:35.027Z
 #
 #EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" group-title="邹城电视台",邹城综合频道
-https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797774438&k=95181e0b50ac880adb7108996e32e7f9
+https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797774573&k=5369441692b771ad263f94bc56cc1d0e
 #EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" group-title="邹城电视台",邹城文化生活频道
-https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797774438&k=ca0620c2ca9eba2c11fcf1d81b244a66
+https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797774573&k=4bea60ab0cb49bf014bf91bc1e1117d6
 #EXTINF:-1 tvg-id="jn_6" tvg-name="济宁综合" group-title="济宁广播电视台",济宁综合
 https://srs.jnnews.tv/video/JTV-1/index.m3u8
 #EXTINF:-1 tvg-id="jn_5" tvg-name="济宁生活" group-title="济宁广播电视台",济宁生活
