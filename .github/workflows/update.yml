@@ -4,7 +4,7 @@ on:
   schedule:
     # 官方播放器每 72 分钟 (72e5 ms) 重新签名一次，这里每 30 分钟刷新更保险
     # GitHub Actions 的 cron 使用 UTC 时间，北京时间 = UTC+8
-    - cron: '*/30 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch: # 允许在 Actions 页面手动触发
 
 permissions:
