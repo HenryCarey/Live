@@ -242,6 +242,10 @@ function readOld() {
   if (valid.length === 0) throw new Error('所有频道均失败且无旧地址可用，未写入文件');
   if (valid.length < TOTAL) console.warn(`仅 ${valid.length}/${TOTAL} 个频道可用`);
 
+  // 输出顺序：邹城 -> 济宁 -> 山东（组内保持原顺序，Array.sort 稳定）
+  const GROUP_ORDER = { '邹城电视台': 0, '济宁广播电视台': 1, '山东广播电视台': 2 };
+  valid.sort((a, b) => (GROUP_ORDER[a.group] ?? 9) - (GROUP_ORDER[b.group] ?? 9));
+
   let m3u = '#EXTM3U\n';
   m3u += `#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 ${new Date().toISOString()}\n#\n`;
   for (const { id, name, group, url } of valid) {
@@ -249,5 +253,5 @@ function readOld() {
   }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, '\uFEFF' + m3u, 'utf8');
-  console.log(`已写入 ${OUT} (${valid.length} 个频道: 山东9 + 济宁3 + 邹城2)`);
+  console.log(`已写入 ${OUT} (${valid.length} 个频道: 邹城2 + 济宁3 + 山东9)`);
 })().catch(e => { console.error('致命错误:', e.message); process.exit(1); });
