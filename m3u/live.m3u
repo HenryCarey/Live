@@ -1,5 +1,5 @@
-#EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026-12-20T12:40:15.488Z
+﻿#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026-12-20T12:44:35.869Z
 #
 #EXTINF:-1 tvg-id="sdtv" tvg-name="山东卫视" group-title="山东广播电视台",山东卫视
 https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=3a1ed1f2bb945cc4a075650a427fd9ad&t=1797770413
@@ -26,6 +26,6 @@ https://srs.jnnews.tv/video/JTV-2/index.m3u8
 #EXTINF:-1 tvg-id="jn_7" tvg-name="济宁文旅" group-title="济宁广播电视台",济宁文旅
 https://srs.jnnews.tv/video/JTV-3/index.m3u8
 #EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" group-title="邹城电视台",邹城综合频道
-https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797774015&k=3b13cee8dc5cac4e0516fadfaa0f50e9
+https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797774273&k=f74b7c81b349f639b62e0d4ce922476b
 #EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" group-title="邹城电视台",邹城文化生活频道
-https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797774015&k=616ec4b41391ccee6f1ff435bc8adb1c
+https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797774273&k=6fa535d75d962cef83363473185055e0
