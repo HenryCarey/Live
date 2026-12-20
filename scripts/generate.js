@@ -17,6 +17,29 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const IV = Buffer.from('0000000000000000', 'utf8');
 const OUT = path.resolve(__dirname, '..', 'm3u', 'live.m3u');
 const TOTAL = 14;
+const LOGO_BASE = 'https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
+
+// 仓库 Logo 目录里山东频道的命名带"山东"前缀，与 m3u 显示名不同，按真实文件名映射
+const SD_LOGO_MAP = {
+  '山东卫视': '山东卫视',
+  '新闻频道': '山东新闻',
+  '齐鲁频道': '山东齐鲁',
+  '体育频道': '山东体育休闲',
+  '生活频道': '山东生活',
+  '综艺频道': '山东综艺',
+  '文旅频道': '山东文旅',
+  '农科频道': '山东农科',
+  '少儿频道': '山东少儿',
+};
+
+// 生成频道 logo 地址：山东按仓库真实文件名映射，济宁按原名，邹城去掉末尾"频道"二字
+function logoUrl(group, name) {
+  let logoName;
+  if (group === '山东广播电视台') logoName = SD_LOGO_MAP[name] || name;
+  else if (group === '邹城电视台') logoName = name.replace(/频道$/, '');
+  else logoName = name;
+  return LOGO_BASE + logoName + '.png';
+}
 
 // 山东频道 cid 来自各频道页 https://v.iqilu.com/live/{slug}/ 的 _pdCid
 const SD_CHANNELS = [
@@ -249,7 +272,8 @@ function readOld() {
   let m3u = '#EXTM3U\n';
   m3u += `#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 ${new Date().toISOString()}\n#\n`;
   for (const { id, name, group, url } of valid) {
-    m3u += `#EXTINF:-1 tvg-id="${id}" tvg-name="${name}" group-title="${group}",${name}\n${url}\n`;
+    const logo = logoUrl(group, name);
+    m3u += `#EXTINF:-1 tvg-id="${id}" tvg-name="${name}" tvg-logo="${logo}" group-title="${group}",${name}\n${url}\n`;
   }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, '\uFEFF' + m3u, 'utf8');
