@@ -1,15 +1,13 @@
-/**
- * 从 v.iqilu.com 官方鉴权接口获取 9 个频道的直播地址，生成 m3u/live.m3u
- *
- * 鉴权流程（来自 v.iqilu.com 播放器脚本逆向）：
- *   1. GET  /api/v1/auth/pulse      -> 得到 aly(a) / mxpx(b) 两个动态密钥
- *   2. POST /api/v1/auth/exchange   -> AES-128-CBC 加密 {channelMark: cid} 作为 body
- *                                      URL 参数 t=时间戳, s=md5(cid+t+mxpx)
- *   3. 解密响应 -> 得到带签名的 m3u8 地址
- *
- * 新闻频道特殊：exchange 返回的是 master playlist，需展开为其中的直连媒体流，
- * 否则 PotPlayer 可能跟随跳转到错误内容（山东卫视）。
- */
+// 从 v.iqilu.com 官方鉴权接口获取 9 个频道的直播地址，生成 m3u/live.m3u
+//
+// 鉴权流程（来自 v.iqilu.com 播放器脚本逆向）：
+//   1. GET  /api/v1/auth/pulse      -> 得到 aly(a) / mxpx(b) 两个动态密钥
+//   2. POST /api/v1/auth/exchange   -> AES-128-CBC 加密 {channelMark: cid} 作为 body
+//                                      URL 参数 t=时间戳, s=md5(cid+t+mxpx)
+//   3. 解密响应 -> 得到带签名的 m3u8 地址
+//
+// 新闻频道特殊：exchange 返回的是 master playlist，需展开为其中的直连媒体流，
+// 否则 PotPlayer 可能跟随跳转到错误内容（山东卫视）。
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -46,8 +44,30 @@ function dec(b64, key) {
 }
 async function getJson(url, headers = {}) {
   const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers }, signal: AbortSignal.timeout(25000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`);
-  return r.json();
+  const text = await r.text();
+  if (!r.ok) throw new Error(`HTTP ${r.status} ${url} | 响应片段: ${text.slice(0, 150)}`);
+  try { return JSON.parse(text); }
+  catch (e) { throw new Error(`JSON 解析失败 ${url} | 响应片段: ${text.slice(0, 150)}`); }
+}
+
+// 网络自检：逐个探测关键端点，输出状态，便于在 Actions 日志里定位
+async function diagnose() {
+  console.log('=== 网络自检 ===');
+  console.log('运行时间:', new Date().toISOString(), 'Node:', process.version);
+  const tests = [
+    ['pulse 鉴权', 'https://feiying.litenews.cn/api/v1/auth/pulse', { Referer: 'https://v.iqilu.com/live/sdtv/' }],
+    ['频道主页', 'https://v.iqilu.com/live/sdtv/', {}],
+    ['CDN 节点', 'https://tstreamlive302.iqilu.com/', {}],
+  ];
+  for (const [name, url, headers] of tests) {
+    try {
+      const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers }, signal: AbortSignal.timeout(20000) });
+      console.log(`[自检] ${name}: HTTP ${r.status}`);
+    } catch (e) {
+      console.log(`[自检] ${name}: 失败 -> ${e.message}`);
+    }
+  }
+  console.log('=== 自检结束 ===');
 }
 
 async function exchange(cid, aly, mxpx) {
@@ -61,12 +81,15 @@ async function exchange(cid, aly, mxpx) {
     signal: AbortSignal.timeout(25000),
   });
   const text = await r.text();
-  const j = JSON.parse(dec(text, aly));
+  if (!r.ok) throw new Error(`exchange HTTP ${r.status} | 响应片段: ${text.slice(0, 150)}`);
+  let j;
+  try { j = JSON.parse(dec(text, aly)); }
+  catch (e) { throw new Error(`exchange 解密失败 | 响应片段: ${text.slice(0, 150)}`); }
   if (j.code !== 1 || !j.data) throw new Error('exchange 失败: ' + JSON.stringify(j));
   return typeof j.data === 'string' ? j.data : j.data.url;
 }
 
-/** 展开 master playlist 为直连媒体流 URL */
+// 展开 master playlist 为直连媒体流 URL
 async function resolveDirect(url) {
   const r = await fetch(url, { headers: { 'User-Agent': UA, Referer: 'https://v.iqilu.com/' }, signal: AbortSignal.timeout(25000) });
   if (r.status !== 200) throw new Error('master HTTP ' + r.status);
@@ -77,7 +100,7 @@ async function resolveDirect(url) {
   return line;
 }
 
-/** 读取旧的 m3u，按 tvg-id 索引，便于失败时保留旧值 */
+// 读取旧的 m3u，按 tvg-id 索引，便于失败时保留旧值
 function readOld() {
   const map = {};
   if (!fs.existsSync(OUT)) return map;
@@ -91,14 +114,24 @@ function readOld() {
 
 (async () => {
   const old = readOld();
-  const pulse = await getJson('https://feiying.litenews.cn/api/v1/auth/pulse', { Referer: 'https://v.iqilu.com/live/sdtv/' });
-  if (pulse.code !== 1 || !pulse.data) throw new Error('pulse 失败: ' + JSON.stringify(pulse));
-  const aly = pulse.data.a, mxpx = pulse.data.b;
-  console.log(`鉴权成功, NEWS_MODE=${NEWS_MODE}`);
+  await diagnose();
+
+  let aly = null, mxpx = null;
+  try {
+    const pulse = await getJson('https://feiying.litenews.cn/api/v1/auth/pulse', { Referer: 'https://v.iqilu.com/live/sdtv/' });
+    if (pulse.code !== 1 || !pulse.data) throw new Error('pulse 返回异常: ' + JSON.stringify(pulse));
+    aly = pulse.data.a; mxpx = pulse.data.b;
+    console.log(`鉴权成功, NEWS_MODE=${NEWS_MODE}`);
+  } catch (e) {
+    console.error(`pulse 失败: ${e.message}`);
+    if (Object.keys(old).length === 0) throw new Error('pulse 失败且无旧地址可用，无法生成');
+    console.warn('将全部沿用旧地址（注意：旧签名可能已过期）');
+  }
 
   const results = [];
   for (const ch of CHANNELS) {
     try {
+      if (!aly) throw new Error('无有效鉴权密钥');
       let url = await exchange(ch.cid, aly, mxpx);
       if (ch.slug === 'ggpd' && NEWS_MODE === 'direct') url = await resolveDirect(url);
       // 连通性自检
