@@ -1,3 +1,14 @@
+/**
+ * 从 v.iqilu.com 官方鉴权接口获取 9 个频道的直播地址，生成 m3u/live.m3u
+ *
+ * 鉴权流程（来自 v.iqilu.com 播放器脚本逆向）：
+ *   1. GET  /api/v1/auth/pulse      -> 得到 aly(a) / mxpx(b) 两个动态密钥
+ *   2. POST /api/v1/auth/exchange   -> AES-128-CBC 加密 {channelMark: cid} 作为 body
+ *                                      URL 参数 t=时间戳, s=md5(cid+t+mxpx)
+ *   3. 解密响应 -> 得到带签名的 m3u8 地址
+ *
+ * 新闻频道特殊：exchange 返回的是 master playlist，需展开为其中的直连媒体流，
+ * 否则 PotPlayer 可能跟随跳转到错误内容（山东卫视）。
  */
 const crypto = require('crypto');
 const fs = require('fs');
