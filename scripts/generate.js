@@ -17,7 +17,16 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const IV = Buffer.from('0000000000000000', 'utf8');
 const OUT = path.resolve(__dirname, '..', 'm3u', 'live.m3u');
 const TOTAL = 14;
-const LOGO_BASE = 'https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
+const LOGO_BASE = 'https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
+
+// 北京时间：显式指定 Asia/Shanghai，不依赖 runner 的本地时区（GitHub runner 是 UTC）
+function beijingNow() {
+  return new Date().toLocaleString('zh-CN', {
+    timeZone: 'Asia/Shanghai', hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
+}
 
 // 仓库 Logo 目录里山东频道的命名带"山东"前缀，与 m3u 显示名不同，按真实文件名映射
 const SD_LOGO_MAP = {
@@ -88,7 +97,7 @@ async function getJson(url, headers = {}) {
 // 网络自检：逐个探测关键端点，便于在 Actions 日志里定位失败原因
 async function diagnose() {
   console.log('=== 网络自检 ===');
-  console.log('运行时间:', new Date().toISOString(), 'Node:', process.version);
+  console.log('运行时间(北京):', beijingNow(), 'Node:', process.version);
   const tests = [
     ['pulse 鉴权', 'https://feiying.litenews.cn/api/v1/auth/pulse', { Referer: 'https://v.iqilu.com/live/sdtv/' }],
     ['山东 CDN', 'https://tstreamlive302.iqilu.com/', {}],
@@ -269,8 +278,14 @@ function readOld() {
   const GROUP_ORDER = { '邹城电视台': 0, '济宁广播电视台': 1, '山东广播电视台': 2 };
   valid.sort((a, b) => (GROUP_ORDER[a.group] ?? 9) - (GROUP_ORDER[b.group] ?? 9));
 
+  const nowBJ = beijingNow();
+  // 写入 GITHUB_ENV，供 workflow 的 commit message 复用同一时间
+  if (process.env.GITHUB_ENV) {
+    fs.appendFileSync(process.env.GITHUB_ENV, `BEIJING_TIME=${nowBJ}\n`);
+  }
+
   let m3u = '#EXTM3U\n';
-  m3u += `#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 ${new Date().toISOString()}\n#\n`;
+  m3u += `#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 ${nowBJ} 北京时间\n#\n`;
   for (const { id, name, group, url } of valid) {
     const logo = logoUrl(group, name);
     m3u += `#EXTINF:-1 tvg-id="${id}" tvg-name="${name}" tvg-logo="${logo}" group-title="${group}",${name}\n${url}\n`;
