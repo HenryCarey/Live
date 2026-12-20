@@ -1,0 +1,21 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="" tvg-name="山东广播电视台" group-title="更新时间",生成于 2026-12-20T12:00:43.584Z
+#
+#EXTINF:-1 tvg-id="sdtv" tvg-name="山东卫视" group-title="山东广播电视台",山东卫视
+https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=9383849d68e6254d31cf9098d998d7e8&t=1797768041
+#EXTINF:-1 tvg-id="ggpd" tvg-name="新闻频道" group-title="山东广播电视台",新闻频道
+https://tg1z4ge51hct1gezdncbqgwa14h5wqj1sn5mcpf5gkc3ogezg1hmjpt4o.100ycdn.com/streamlive302.iqilu.com/21/ae3cd441fafb45f29168af2a3bf8e116/playlist.m3u8?n=c2c74b0e02bdd965c94a4f961511fa83&m=1797768042&wsSession=395c80da9d2d13a0a701be55-179776804227309&wsIPSercert=d62e27cdc245de4fd9e848ac0d15793b&wsBindIP=2&wsserid=1168294192891642870
+#EXTINF:-1 tvg-id="qlpd" tvg-name="齐鲁频道" group-title="山东广播电视台",齐鲁频道
+https://tstreamlive302.iqilu.com/291/5de861e29cdd4f9589327c8dd783172a/playlist.m3u8?k=d0d022cd3761f585c4e3dbdf2246f599&t=1797768042
+#EXTINF:-1 tvg-id="typd" tvg-name="体育频道" group-title="山东广播电视台",体育频道
+https://tstreamlive302.iqilu.com/291/d9c0aba79a944b41a7f4f1ac422d9808/playlist.m3u8?k=235469caf087b51a33f765dac1fa9603&t=1797768042
+#EXTINF:-1 tvg-id="shpd" tvg-name="生活频道" group-title="山东广播电视台",生活频道
+https://tstreamlive302.iqilu.com/291/6e9efb8f95a543db8246f1cf06ba960b/playlist.m3u8?k=c8db6e23ea3762dd909f21261cba6d37&t=1797768042
+#EXTINF:-1 tvg-id="zypd" tvg-name="综艺频道" group-title="山东广播电视台",综艺频道
+https://tstreamlive302.iqilu.com/291/dad8e4743fcf48ed925d01e64868cc7c/playlist.m3u8?k=8df28a5b5cd6607dc685f2269a45360e&t=1797768042
+#EXTINF:-1 tvg-id="yspd" tvg-name="文旅频道" group-title="山东广播电视台",文旅频道
+https://tstreamlive302.iqilu.com/291/71637943d1f841c78edd6abfa120bee2/playlist.m3u8?k=47efb190ed2d17fc6aeda284c9e5ae48&t=1797768043
+#EXTINF:-1 tvg-id="nkpd" tvg-name="农科频道" group-title="山东广播电视台",农科频道
+https://tstreamlive302.iqilu.com/291/9664dd18b42b4b129a71fbfb68a80e3b/playlist.m3u8?k=06ac0999271d741b995f0f3e6f28cd7f&t=1797768043
+#EXTINF:-1 tvg-id="sepd" tvg-name="少儿频道" group-title="山东广播电视台",少儿频道
+https://tstreamlive302.iqilu.com/21/990de3c3748848848daf5a96743f9c57/playlist.m3u8?k=637dff88f18f894d7ea5e303a88e2794&t=1797768043
