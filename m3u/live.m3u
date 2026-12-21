@@ -1,31 +1,31 @@
 ﻿#EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026/12/21 10:33:30 北京时间
+#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026/12/21 10:40:16 北京时间
 #
-#EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/邹城综合.png" group-title="邹城电视台",邹城综合频道
-https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797824008&k=8755b65b65c263e5bbd49621aa371d82
-#EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/邹城文化生活.png" group-title="邹城电视台",邹城文化生活频道
-https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797824008&k=0459dc1cb946f8fc4627f0f2b66f76e8
-#EXTINF:-1 tvg-id="jn_6" tvg-name="济宁综合" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁综合.png" group-title="济宁广播电视台",济宁综合
+#EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/邹城综合.png" group-title="邹城电视台",邹城综合频道
+https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1797824414&k=cc28e4e77fe2f8a3567088b7abfa8181
+#EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/邹城文化生活.png" group-title="邹城电视台",邹城文化生活频道
+https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1797824414&k=92ed352e5af579f7a93bd1a832d4220b
+#EXTINF:-1 tvg-id="jn_6" tvg-name="济宁综合" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁综合.png" group-title="济宁广播电视台",济宁综合
 https://srs.jnnews.tv/video/JTV-1/index.m3u8
-#EXTINF:-1 tvg-id="jn_5" tvg-name="济宁生活" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁生活.png" group-title="济宁广播电视台",济宁生活
+#EXTINF:-1 tvg-id="jn_5" tvg-name="济宁生活" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁生活.png" group-title="济宁广播电视台",济宁生活
 https://srs.jnnews.tv/video/JTV-2/index.m3u8
-#EXTINF:-1 tvg-id="jn_7" tvg-name="济宁文旅" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁文旅.png" group-title="济宁广播电视台",济宁文旅
+#EXTINF:-1 tvg-id="jn_7" tvg-name="济宁文旅" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁文旅.png" group-title="济宁广播电视台",济宁文旅
 https://srs.jnnews.tv/video/JTV-3/index.m3u8
-#EXTINF:-1 tvg-id="sdtv" tvg-name="山东卫视" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东卫视.png" group-title="山东广播电视台",山东卫视
+#EXTINF:-1 tvg-id="sdtv" tvg-name="山东卫视" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东卫视.png" group-title="山东广播电视台",山东卫视
 https://tstreamlive302.iqilu.com/21/cb1628e9b65a4cfd985b1760809696ee/playlist.m3u8?k=0ece34c1165bac30e4960521ef708c1b&t=1797771496
-#EXTINF:-1 tvg-id="ggpd" tvg-name="新闻频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东新闻.png" group-title="山东广播电视台",新闻频道
+#EXTINF:-1 tvg-id="ggpd" tvg-name="新闻频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东新闻.png" group-title="山东广播电视台",新闻频道
 https://tg1z4gaa1hcjigazdkctqgc514h5wqj1sn5mcpf5gkc3ogezg1hmjpt4o.100ycdn.com/streamlive302.iqilu.com/21/ae3cd441fafb45f29168af2a3bf8e116/playlist.m3u8?n=681b0404f7a948c0418babf89b88999a&m=1797771496&wsSession=109be096623ee6c802e317ce-179777149676559&wsIPSercert=d62e27cdc245de4fd9e848ac0d15793b&wsBindIP=2&wsserid=1168293387975456815
-#EXTINF:-1 tvg-id="qlpd" tvg-name="齐鲁频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东齐鲁.png" group-title="山东广播电视台",齐鲁频道
+#EXTINF:-1 tvg-id="qlpd" tvg-name="齐鲁频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东齐鲁.png" group-title="山东广播电视台",齐鲁频道
 https://tstreamlive302.iqilu.com/291/5de861e29cdd4f9589327c8dd783172a/playlist.m3u8?k=47b7acc2fa27b8ba65cfa6d476babae7&t=1797771496
-#EXTINF:-1 tvg-id="typd" tvg-name="体育频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东体育休闲.png" group-title="山东广播电视台",体育频道
+#EXTINF:-1 tvg-id="typd" tvg-name="体育频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东体育休闲.png" group-title="山东广播电视台",体育频道
 https://tstreamlive302.iqilu.com/291/d9c0aba79a944b41a7f4f1ac422d9808/playlist.m3u8?k=062b5fcb1539fe3709f2e6df626e9fc3&t=1797771497
-#EXTINF:-1 tvg-id="shpd" tvg-name="生活频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东生活.png" group-title="山东广播电视台",生活频道
+#EXTINF:-1 tvg-id="shpd" tvg-name="生活频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东生活.png" group-title="山东广播电视台",生活频道
 https://tstreamlive302.iqilu.com/291/6e9efb8f95a543db8246f1cf06ba960b/playlist.m3u8?k=12d936cdb5829c8e86733366e38ac708&t=1797771497
-#EXTINF:-1 tvg-id="zypd" tvg-name="综艺频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东综艺.png" group-title="山东广播电视台",综艺频道
+#EXTINF:-1 tvg-id="zypd" tvg-name="综艺频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东综艺.png" group-title="山东广播电视台",综艺频道
 https://tstreamlive302.iqilu.com/291/dad8e4743fcf48ed925d01e64868cc7c/playlist.m3u8?k=e7b6013ea8fe2582a6b25605054fa8ee&t=1797771497
-#EXTINF:-1 tvg-id="yspd" tvg-name="文旅频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东文旅.png" group-title="山东广播电视台",文旅频道
+#EXTINF:-1 tvg-id="yspd" tvg-name="文旅频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东文旅.png" group-title="山东广播电视台",文旅频道
 https://tstreamlive302.iqilu.com/291/71637943d1f841c78edd6abfa120bee2/playlist.m3u8?k=5bdf58d0b19a70458c9aeff29c5fc431&t=1797771497
-#EXTINF:-1 tvg-id="nkpd" tvg-name="农科频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东农科.png" group-title="山东广播电视台",农科频道
+#EXTINF:-1 tvg-id="nkpd" tvg-name="农科频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东农科.png" group-title="山东广播电视台",农科频道
 https://tstreamlive302.iqilu.com/291/9664dd18b42b4b129a71fbfb68a80e3b/playlist.m3u8?k=6ae0241a6d287de5013408de0c906c15&t=1797771497
-#EXTINF:-1 tvg-id="sepd" tvg-name="少儿频道" tvg-logo="https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东少儿.png" group-title="山东广播电视台",少儿频道
+#EXTINF:-1 tvg-id="sepd" tvg-name="少儿频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/山东少儿.png" group-title="山东广播电视台",少儿频道
 https://tstreamlive302.iqilu.com/21/990de3c3748848848daf5a96743f9c57/playlist.m3u8?k=594be8c2711cfa1b63fd3bc3d77ef22d&t=1797771497
