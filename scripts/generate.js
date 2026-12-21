@@ -79,13 +79,17 @@ async function checkStream(url, referer) {
   if (r.status !== 200 || !body.includes('#EXTM3U')) throw new Error(`自检失败 HTTP ${r.status}`);
 }
 
-// 济宁 3 频道：官网 API，长链（小写 jntv1/2/3）
+// 济宁 3 频道：官网 API，长链
+// API 偶尔返回旧的大写路径 JTV-1/2/3（JTV-1 已 404），统一规范化为小写 jntv1/2/3
+function normalizeJiningUrl(url) {
+  return url.replace(/\/video\/JTV-(\d+)\//i, (m, n) => `/video/jntv${n}/`);
+}
 async function getJining() {
   const url = 'https://api.jnnews.tv/peony/v1/oppoz/v1/pc/channel?page_index=1&page_size=500&series=1&platform=app&rid=4';
   const j = await getJson(url, { Referer: 'https://www.jnnews.tv/' });
   if (j.code !== 0 || !j.data || !Array.isArray(j.data.data)) throw new Error('济宁 API 返回异常: ' + JSON.stringify(j).slice(0, 150));
   return j.data.data.map(x => ({
-    id: 'jn_' + x.id, name: x.name, group: '济宁广播电视台', url: x.play_url, referer: 'https://www.jnnews.tv/',
+    id: 'jn_' + x.id, name: x.name, group: '济宁广播电视台', url: normalizeJiningUrl(x.play_url), referer: 'https://www.jnnews.tv/',
   }));
 }
 
