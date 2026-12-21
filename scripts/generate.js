@@ -1,10 +1,10 @@
 // 生成 5 个频道的直播列表：邹城电视台(2) + 济宁广播电视台(3)
 //
-// 两个来源，均为官方 API 直接返回，无需鉴权云函数：
-//   1. 邹城 2 频道 —— app.litenews.cn orgid=181，返回带 t/k 签名地址（约 2 小时有效）
-//   2. 济宁 3 频道 —— api.jnnews.tv 官方 API，返回 srs.jnnews.tv 长链（无签名，稳定）
-//      注意：API 返回的是小写 jntv1/jntv2/jntv3，旧的大写 JTV-1/JTV-2/JTV-3 已 404
-// 输出到 m3u/live.m3u，按 group-title 分两组；单个频道失败时保留旧文件里的地址
+// 两个来源，无需鉴权云函数：
+//   1. 邹城 2 频道 —— app.litenews.cn orgid=181，动态签名链（约 1 小时有效），必须定时刷新
+//   2. 济宁 3 频道 —— srs.jnnews.tv 固定长链（无签名，永不过期），写死，不参与刷新
+// 本脚本每 30 分钟运行一次，唯一目的就是刷新邹城签名；济宁每次写入相同的固定地址
+// 输出到 m3u/live.m3u，按 group-title 分两组；邹城失败时保留旧文件里的地址
 const fs = require('fs');
 const path = require('path');
 
@@ -56,9 +56,8 @@ async function getJson(url, headers = {}) {
 async function diagnose() {
   console.log('=== 网络自检 ===');
   console.log('运行时间(北京):', beijingNow(), 'Node:', process.version);
+  // 济宁为写死的固定长链，无需 API 自检；只需确认邹城签名 API 可达
   const tests = [
-    ['济宁 API', 'https://api.jnnews.tv/peony/v1/oppoz/v1/pc/channel?page_index=1&page_size=500&series=1&platform=app&rid=4', { Referer: 'https://www.jnnews.tv/' }],
-    ['济宁 CDN', 'https://srs.jnnews.tv/video/jntv1/index.m3u8', { Referer: 'https://www.jnnews.tv/' }],
     ['邹城 API', 'https://app.litenews.cn/v1/app/play/tv/live?orgid=181', { Referer: 'https://app.litenews.cn/' }],
   ];
   for (const [name, url, headers] of tests) {
@@ -84,12 +83,16 @@ async function checkStream(url, referer) {
 function normalizeJiningUrl(url) {
   return url.replace(/\/video\/JTV-(\d+)\//i, (m, n) => `/video/jntv${n}/`);
 }
+// 济宁 3 频道为无签名固定长链，直接写死，不再依赖 API
+// 原因：GitHub 境外 runner 访问 api.jnnews.tv 经常失败，一旦失败就回退到旧文件的大写 JTV 地址
+const JN_STATIC = [
+  { id: 'jn_17', name: '济宁综合', url: 'https://srs.jnnews.tv/video/jntv1/index.m3u8' },
+  { id: 'jn_19', name: '济宁生活', url: 'https://srs.jnnews.tv/video/jntv2/index.m3u8' },
+  { id: 'jn_20', name: '济宁文旅', url: 'https://srs.jnnews.tv/video/jntv3/index.m3u8' },
+];
 async function getJining() {
-  const url = 'https://api.jnnews.tv/peony/v1/oppoz/v1/pc/channel?page_index=1&page_size=500&series=1&platform=app&rid=4';
-  const j = await getJson(url, { Referer: 'https://www.jnnews.tv/' });
-  if (j.code !== 0 || !j.data || !Array.isArray(j.data.data)) throw new Error('济宁 API 返回异常: ' + JSON.stringify(j).slice(0, 150));
-  return j.data.data.map(x => ({
-    id: 'jn_' + x.id, name: x.name, group: '济宁广播电视台', url: normalizeJiningUrl(x.play_url), referer: 'https://www.jnnews.tv/',
+  return JN_STATIC.map(x => ({
+    id: x.id, name: x.name, group: '济宁广播电视台', url: normalizeJiningUrl(x.url), referer: 'https://www.jnnews.tv/',
   }));
 }
 
@@ -183,7 +186,9 @@ function readOld() {
   m3u += `#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 ${nowBJ} 北京时间\n#\n`;
   for (const { id, name, group, url } of valid) {
     const logo = logoUrl(group, name);
-    m3u += `#EXTINF:-1 tvg-id="${id}" tvg-name="${name}" tvg-logo="${logo}" group-title="${group}",${name}\n${url}\n`;
+    // 最后一道保险：任何来源的济宁地址都强制小写，杜绝大写 JTV 残留
+    const finalUrl = group === '济宁广播电视台' ? normalizeJiningUrl(url) : url;
+    m3u += `#EXTINF:-1 tvg-id="${id}" tvg-name="${name}" tvg-logo="${logo}" group-title="${group}",${name}\n${finalUrl}\n`;
   }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, '\uFEFF' + m3u, 'utf8');
