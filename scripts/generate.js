@@ -17,7 +17,7 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 const IV = Buffer.from('0000000000000000', 'utf8');
 const OUT = path.resolve(__dirname, '..', 'm3u', 'live.m3u');
 const TOTAL = 14;
-const LOGO_BASE = 'https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
+const LOGO_BASE = 'https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/';
 
 // 北京时间：显式指定 Asia/Shanghai，不依赖 runner 的本地时区（GitHub runner 是 UTC）
 function beijingNow() {
@@ -208,9 +208,21 @@ function readOld() {
     try {
       if (!aly) throw new Error('无有效鉴权密钥');
       let url = await exchange(ch.cid, aly, mxpx);
-      if (ch.slug === 'ggpd' && NEWS_MODE === 'direct') url = await resolveDirect(url);
-      await checkStream(url, 'https://v.iqilu.com/');
-      console.log(`OK   ${ch.name}  ${url.slice(0, 90)}`);
+      if (ch.slug === 'ggpd' && NEWS_MODE === 'direct') {
+        try { url = await resolveDirect(url); }
+        catch (e) { console.warn(`WARN ${ch.name} master 展开失败(${e.message})，保留 exchange 原始地址`); }
+      }
+      // 关键：GitHub 境外 runner 访问 tstreamlive302 CDN 常被拒，自检失败不能作为回退依据。
+      // exchange 已拿到官方签名，即使境外自检不通也必须写入新地址，否则用户拿到的是过期旧签名。
+      try {
+        await checkStream(url, 'https://v.iqilu.com/');
+        console.log(`OK   ${ch.name}  ${url.slice(0, 90)}`);
+      } catch (e) {
+        console.warn(`WARN ${ch.name} 境外自检未通过(${e.message})，仍写入新签名`);
+      }
+      const mT = url.match(/[?&](?:t|m)=(\d{10})/);
+      const stamp = mT ? new Date(Number(mT[1]) * 1000).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false }) : '无时间戳';
+      console.log(`     签名时间(北京): ${stamp}`);
       results.push({ id: ch.slug, name: ch.name, group: '山东广播电视台', url, ok: true });
     } catch (e) {
       const fallback = old[ch.slug];
@@ -250,13 +262,8 @@ function readOld() {
         await checkStream(ch.url, ch.referer);
         console.log(`OK   ${ch.name}  ${ch.url.slice(0, 90)}`);
       } catch (e) {
-        const fallback = old[ch.id];
-        if (fallback) {
-          console.warn(`WARN ${ch.name} 自检未通过(${e.message})，保留旧地址`);
-          results.push({ id: ch.id, name: ch.name, group: ch.group, url: fallback, ok: false });
-          continue;
-        }
-        console.warn(`WARN ${ch.name} 自检未通过(${e.message})，仍写入官方地址`);
+        // 与山东同理：签名地址本身有效，境外自检失败不作为回退依据，写入新签名
+        console.warn(`WARN ${ch.name} 境外自检未通过(${e.message})，仍写入新签名`);
       }
       results.push({ id: ch.id, name: ch.name, group: ch.group, url: ch.url, ok: true });
     }
