@@ -2,10 +2,10 @@ name: update-live
 
 on:
   schedule:
-    # 邹城签名链约 1 小时有效，这里每 30 分钟刷新一次保证不断流
+    # 邹城签名链约 1 小时有效，每小时第 9、39 分钟各刷新一次（间隔 30 分钟）保证不断流
     # 济宁为固定长链，不参与刷新（脚本里写死）
-    # GitHub Actions 的 cron 使用 UTC 时间，北京时间 = UTC+8
-    - cron: '*/30 * * * *'
+    # GitHub Actions 的 cron 使用 UTC 时间，北京时间 = UTC+8，分钟数不变
+    - cron: '9,39 * * * *'
   workflow_dispatch: # 允许在 Actions 页面手动触发
 
 permissions:
