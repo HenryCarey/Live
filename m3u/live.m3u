@@ -1,10 +1,10 @@
 ﻿#EXTM3U
-#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026/12/28 05:25:34 北京时间
+#EXTINF:-1 tvg-id="" tvg-name="直播源" group-title="更新时间",生成于 2026/12/28 09:41:10 北京时间
 #
 #EXTINF:-1 tvg-id="zc_1" tvg-name="邹城综合频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/邹城综合.png" group-title="邹城电视台",邹城综合频道
-https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1798410331&k=5c8f50acd045d61f4d0558b010a591dd
+https://blivealone302.litenews.cn/b181/91db69c983c54a3b8271b434776cd554/index.m3u8?t=1798425667&k=138b15e4122b9de209ac6e5eef563f9f
 #EXTINF:-1 tvg-id="zc_4" tvg-name="邹城文化生活频道" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/邹城文化生活.png" group-title="邹城电视台",邹城文化生活频道
-https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1798410331&k=f5bc4bcce96bc9e0a283b68999371160
+https://blivealone302.litenews.cn/b181/220c388ba363468aaf5cb8803708c627/index.m3u8?t=1798425667&k=1f51c0b9eacbce1878efea37e521927c
 #EXTINF:-1 tvg-id="jn_17" tvg-name="济宁综合" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁综合.png" group-title="济宁广播电视台",济宁综合
 https://srs.jnnews.tv/video/jntv1/index.m3u8
 #EXTINF:-1 tvg-id="jn_19" tvg-name="济宁生活" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/HenryCarey/Live/refs/heads/main/Logo/济宁生活.png" group-title="济宁广播电视台",济宁生活
